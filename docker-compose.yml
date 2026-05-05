@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./trace.asc:/app/trace.asc:ro
+    environment:
+      - TRACE_FILE=/app/trace.asc
+      - PORT=3000
+
+  web:
+    build: ./web
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3000
+    depends_on:
+      - api
